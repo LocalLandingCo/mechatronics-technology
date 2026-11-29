@@ -19,7 +19,7 @@ const About = ({ compact = false }: { compact?: boolean }) => {
           <LogoMark className="h-14 w-14 text-primary mb-4" />
           <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground">About Mechatronics Technology</h2>
           <p className="font-barlow text-muted-foreground leading-relaxed mt-4 max-w-2xl">
-            Established in 2018, we are a Kolhapur-based wholesale trader of sensors, measurement instruments and protective packaging, working under the guidance of our mentor, Mr. Akshay Kulkarni.
+            Established in 2018, we are a Kolhapur-based wholesale trader of sensors, measurement instruments and protective packaging.
           </p>
           <Link to="/about" className="inline-flex items-center gap-2 font-display font-semibold text-primary mt-6 hover:underline">
             More about us
@@ -51,7 +51,7 @@ const About = ({ compact = false }: { compact?: boolean }) => {
               Established in 2018, Mechatronics Technology is a Kolhapur-based wholesale trader of digital meters, Leeb hardness testers, load cells, tilt sensors and protective packaging. Our products are valued by clients for being easy to use, performing well and lasting a long time, and they are available in diverse configurations.
             </p>
             <p className="font-barlow text-muted-foreground leading-relaxed mb-8">
-              We work under the guidance of our mentor, Mr. Akshay Kulkarni, whose knowledge and experience in this field have helped us build a large clientele across India.
+              Our knowledge and experience in this field have helped us build a large clientele across India.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3">

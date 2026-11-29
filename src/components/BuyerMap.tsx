@@ -23,7 +23,7 @@ const buyers = buyerReviews.map((review) => {
   // Bow each route to one side so routes to nearby cities stay apart.
   const curve = `M${home.x} ${home.y} Q${midX + (home.y - point.y) * 0.16} ${midY + (point.x - home.x) * 0.16} ${point.x} ${point.y}`;
   const summary = `${city}, ${state}: ${review.product ?? 'Product not listed'}`;
-  return { key: `${review.name}-${review.date}`, city, summary, state, point, curve };
+  return { key: `${review.location}-${review.date}`, city, summary, state, point, curve };
 });
 
 const stateCount = new Set(buyers.map((buyer) => buyer.state)).size;
