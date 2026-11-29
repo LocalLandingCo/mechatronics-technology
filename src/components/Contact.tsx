@@ -182,6 +182,16 @@ const Contact = () => {
                   </div>
                 </a>
 
+                <a href="tel:+919405027597" className="flex items-center gap-3 group">
+                  <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Phone className="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-barlow text-sm text-foreground">+91 94050 27597</div>
+                    <div className="font-barlow text-xs text-muted-foreground">Alternate number</div>
+                  </div>
+                </a>
+
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center">
                     <MapPin className="w-4 h-4 text-primary" />
@@ -199,6 +209,16 @@ const Contact = () => {
                   <div>
                     <div className="font-barlow text-sm text-foreground">info@mechtec.in</div>
                     <div className="font-barlow text-xs text-muted-foreground">Email us</div>
+                  </div>
+                </a>
+
+                <a href="mailto:sales@mechtec.in" className="flex items-center gap-3 group">
+                  <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Mail className="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-barlow text-sm text-foreground">sales@mechtec.in</div>
+                    <div className="font-barlow text-xs text-muted-foreground">Sales enquiries</div>
                   </div>
                 </a>
 

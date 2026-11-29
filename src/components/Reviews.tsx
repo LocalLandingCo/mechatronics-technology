@@ -42,11 +42,10 @@ export const RatingSummary = ({ className = '' }: { className?: string }) => (
 
 export const ReviewCard = ({ review }: { review: BuyerReview }) => (
   <div className="glow-card flex flex-col bg-card border border-border rounded-lg p-5">
-    <h3 className="font-display font-bold text-lg text-foreground">{review.name}</h3>
-    <p className="font-barlow text-sm text-muted-foreground flex items-center gap-1.5 mt-1">
-      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+    <h3 className="font-display font-bold text-lg text-foreground flex items-center gap-1.5">
+      <MapPin className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
       {review.location}
-    </p>
+    </h3>
     {review.comment && (
       <p className="font-barlow text-foreground mt-3">&ldquo;{review.comment}&rdquo;</p>
     )}

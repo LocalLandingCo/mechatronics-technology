@@ -64,8 +64,10 @@ const Footer = () => (
           <h4 className="font-display font-semibold text-base text-foreground mb-3">Contact</h4>
           <div className="font-barlow text-sm text-muted-foreground space-y-1">
             <p><a href="tel:+918237813940" className="hover:text-primary transition-colors">+91 82378 13940</a></p>
+            <p><a href="tel:+919405027597" className="hover:text-primary transition-colors">+91 94050 27597</a></p>
             <p>Kolhapur, Maharashtra, India</p>
             <p><a href="mailto:info@mechtec.in" className="hover:text-primary transition-colors">info@mechtec.in</a></p>
+            <p><a href="mailto:sales@mechtec.in" className="hover:text-primary transition-colors">sales@mechtec.in</a></p>
             <p>GST: {GST_NUMBER}</p>
             <p className="pt-2">
               <a href={INDIAMART_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
