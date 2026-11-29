@@ -28,7 +28,7 @@ const ReviewsPage = () => {
             <RatingSummary />
             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {buyerReviews.map((review) => (
-                <ReviewCard key={`${review.location}-${review.date}`} review={review} />
+                <ReviewCard key={`${review.name}-${review.date}`} review={review} />
               ))}
             </div>
           </div>
