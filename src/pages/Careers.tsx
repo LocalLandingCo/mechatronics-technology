@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import { useSEO } from '@/hooks/useSEO';
-import { Briefcase, Mail, MapPin, Phone } from 'lucide-react';
+import { Briefcase, Mail, MapPin } from 'lucide-react';
 
 const Careers = () => {
   useSEO({
@@ -45,12 +45,7 @@ const Careers = () => {
                 </a>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 text-sm text-muted-foreground font-barlow">
-                <span className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-primary" />
-                  +91 82378 13940
-                </span>
-                <span className="hidden sm:inline text-border">|</span>
+              <div className="flex items-center justify-center mt-8 text-sm text-muted-foreground font-barlow">
                 <span className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-primary" />
                   Kolhapur, Maharashtra, India

@@ -1,16 +1,13 @@
 import { useState } from 'react';
-import { Phone, MapPin, Mail, Send, Loader2, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, Send, Loader2, ExternalLink } from 'lucide-react';
 import { INDIAMART_URL, GST_NUMBER } from '@/data/company';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { catalogue } from '@/data/products';
 import { useToast } from '@/hooks/use-toast';
-import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-const WHATSAPP_NUMBER = '918237813940';
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello, I would like to know more about your products.')}`;
 
 const labelClass = 'font-barlow text-sm text-foreground';
 const fieldClass = 'bg-card border-border font-barlow';
@@ -25,7 +22,7 @@ const Contact = () => {
     if (!WEB3FORMS_ACCESS_KEY) {
       toast({
         title: 'Form not configured',
-        description: 'Please call or WhatsApp us directly — the online form is being set up.',
+        description: 'Please email sales@mechtec.in directly while the online form is being set up.',
         variant: 'destructive',
       });
       return;
@@ -63,7 +60,7 @@ const Contact = () => {
         throw new Error('Submission failed');
       }
     } catch {
-      toast({ title: 'Error', description: 'Your request was not sent. Try again, or call +91 82378 13940.', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Your request was not sent. Try again, or email sales@mechtec.in.', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -157,41 +154,6 @@ const Contact = () => {
               </p>
 
               <div className="space-y-4 pt-2">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 group"
-                >
-                  <div className="w-9 h-9 rounded bg-[#25D366]/10 flex items-center justify-center group-hover:bg-[#25D366]/20 transition-colors">
-                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                  </div>
-                  <div>
-                    <div className="font-barlow text-sm text-foreground">+91 82378 13940</div>
-                    <div className="font-barlow text-xs text-muted-foreground">Chat on WhatsApp</div>
-                  </div>
-                </a>
-
-                <a href="tel:+918237813940" className="flex items-center gap-3 group">
-                  <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <Phone className="w-4 h-4 text-primary" />
-                  </div>
-                  <div>
-                    <div className="font-barlow text-sm text-foreground">+91 82378 13940</div>
-                    <div className="font-barlow text-xs text-muted-foreground">Call us anytime</div>
-                  </div>
-                </a>
-
-                <a href="tel:+919405027597" className="flex items-center gap-3 group">
-                  <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <Phone className="w-4 h-4 text-primary" />
-                  </div>
-                  <div>
-                    <div className="font-barlow text-sm text-foreground">+91 94050 27597</div>
-                    <div className="font-barlow text-xs text-muted-foreground">Alternate number</div>
-                  </div>
-                </a>
-
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded bg-primary/10 flex items-center justify-center">
                     <MapPin className="w-4 h-4 text-primary" />

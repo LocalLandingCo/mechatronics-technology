@@ -8,7 +8,7 @@ const ContactPage = () => {
   useSEO({
     title: 'Contact Us | Mechatronics Technology',
     description:
-      'Get in touch with Mechatronics Technology for sensor and protective packaging enquiries. Call +91 82378 13940, email info@mechtec.in, or send a message online.',
+      'Get in touch with Mechatronics Technology for sensor and protective packaging enquiries. Email info@mechtec.in or sales@mechtec.in, or send a message online.',
     path: '/contact',
   });
 

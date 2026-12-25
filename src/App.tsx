@@ -14,7 +14,6 @@ const ContactPage = lazy(() => import("./pages/ContactPage"));
 const Careers = lazy(() => import("./pages/Careers"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 import ScrollToTop from "./components/ScrollToTop";
-import WhatsAppButton from "./components/WhatsAppButton";
 import SmoothFX from "./components/SmoothFX";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 
@@ -43,7 +42,6 @@ const App = () => (
         </Suspense>
         <SmoothFX />
         <ScrollToTopButton />
-        <WhatsAppButton />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

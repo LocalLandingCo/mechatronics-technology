@@ -3,6 +3,11 @@
 > Status: reverse-engineered from the codebase on 2026-10-11 (branch `main`, HEAD `e3c4d3e`).
 > Describes what the application **does today**, not a wishlist. See `tech-stack.md` for the
 > runtime and `mission.md` for intent.
+>
+> **Superseded in part (2026-12-25):** the site no longer shows any phone number or WhatsApp
+> link. `WhatsAppButton.tsx`, `icons/WhatsAppIcon.tsx`, `Layout.tsx` and `NavLink.tsx` are
+> deleted, and every quote path is now email (see `mission.md` §4). References below to
+> `wa.me`, `tel:` or the WhatsApp button describe the October snapshot, not the current site.
 
 ## 1. Scope at a glance
 
