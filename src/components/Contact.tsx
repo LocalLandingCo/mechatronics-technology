@@ -1,13 +1,21 @@
-import { useState } from 'react';
-import { MapPin, Mail, Send, Loader2, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { MapPin, Mail, Send, Loader2, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { INDIAMART_URL, GST_NUMBER } from '@/data/company';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { catalogue } from '@/data/products';
 import { useToast } from '@/hooks/use-toast';
+import { scrollToSection } from '@/lib/smoothScroll';
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+
+const NOT_SURE = 'Not sure, need advice';
+
+// Quote buttons link here as /contact?product=<slug>, so the form opens with that product chosen.
+const productTitleFor = (slug: string | null) =>
+  catalogue.flatMap((category) => category.products).find((product) => product.slug === slug)?.title ?? '';
 
 const labelClass = 'font-barlow text-sm text-foreground';
 const fieldClass = 'bg-card border-border font-barlow';
@@ -15,6 +23,22 @@ const fieldClass = 'bg-card border-border font-barlow';
 const Contact = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const productSlug = searchParams.get('product');
+  const [product, setProduct] = useState(() => productTitleFor(productSlug));
+  const thanksRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!productSlug) return;
+    setProduct(productTitleFor(productSlug));
+    setSentTo(null);
+    scrollToSection('contact');
+  }, [productSlug]);
+
+  useEffect(() => {
+    if (sentTo) thanksRef.current?.focus();
+  }, [sentTo]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,15 +54,26 @@ const Contact = () => {
 
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
+    const email = formData.get('email') as string;
+    const company = (formData.get('company') as string).trim();
+
+    // Bots fill in every field, including this hidden one. Show them success and send nothing.
+    if (formData.get('botcheck')) {
+      setSentTo(email);
+      return;
+    }
 
     const payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
-      subject: 'New quote request from mechtec.in',
+      subject: `Quote request: ${product}${company ? ` (${company})` : ''}`,
+      from_name: 'mechtec.in enquiry',
+      replyto: email,
+      botcheck: false,
       name: formData.get('name') as string,
-      email: formData.get('email') as string,
+      email,
       phone: (formData.get('phone') as string) || 'Not provided',
-      company: (formData.get('company') as string) || 'Not provided',
-      product: formData.get('product') as string,
+      company: company || 'Not provided',
+      product,
       capacity_or_range: (formData.get('range') as string) || 'Not provided',
       quantity: (formData.get('quantity') as string) || 'Not provided',
       required_by: (formData.get('requiredBy') as string) || 'Not provided',
@@ -53,12 +88,12 @@ const Contact = () => {
         body: JSON.stringify(payload),
       });
 
-      if (res.status === 200) {
-        toast({ title: 'Quote request sent', description: 'We typically respond within one business day.' });
-        form.reset();
-      } else {
-        throw new Error('Submission failed');
-      }
+      const result = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || !result?.success) throw new Error('Submission failed');
+
+      form.reset();
+      setProduct('');
+      setSentTo(email);
     } catch {
       toast({ title: 'Error', description: 'Your request was not sent. Try again, or email sales@mechtec.in.', variant: 'destructive' });
     } finally {
@@ -76,11 +111,32 @@ const Contact = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Form */}
+          {sentTo ? (
+            <div role="status" className="bg-card border border-border rounded-lg p-6 md:p-8 self-start">
+              <CheckCircle2 className="w-10 h-10 text-primary" aria-hidden="true" />
+              <h3 ref={thanksRef} tabIndex={-1} className="font-display font-bold text-2xl text-foreground mt-4 outline-none">
+                Thanks, your quote request is sent
+              </h3>
+              <p className="font-barlow text-muted-foreground mt-2 leading-relaxed">
+                We'll reply to <span className="text-foreground">{sentTo}</span> within one business day.
+                If it doesn't arrive, check your spam folder or email us at{' '}
+                <a href="mailto:sales@mechtec.in" className="text-primary hover:underline">sales@mechtec.in</a>.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSentTo(null)}
+                className="font-display font-semibold text-sm mt-6 px-5 py-2.5 rounded border border-border text-foreground hover:border-primary/40 transition-colors"
+              >
+                Send another request
+              </button>
+            </div>
+          ) : (
           <form
             onSubmit={handleSubmit}
             className="space-y-5"
           >
+            {/* Spam trap: hidden from people, but bots tick it. */}
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="grid sm:grid-cols-2 gap-5">
               <div className="space-y-2">
                 <Label htmlFor="quote-name" className={labelClass}>Name *</Label>
@@ -104,7 +160,8 @@ const Contact = () => {
                   id="quote-product"
                   name="product"
                   required
-                  defaultValue=""
+                  value={product}
+                  onChange={(event) => setProduct(event.target.value)}
                   className={`flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm text-foreground ${fieldClass}`}
                 >
                   <option value="" disabled>Select a product</option>
@@ -115,7 +172,7 @@ const Contact = () => {
                       ))}
                     </optgroup>
                   ))}
-                  <option value="Not sure, need advice">Not sure, need advice</option>
+                  <option value={NOT_SURE}>{NOT_SURE}</option>
                 </select>
               </div>
               <div className="space-y-2">
@@ -144,6 +201,7 @@ const Contact = () => {
               {loading ? 'Sending...' : 'Get a quote'}
             </button>
           </form>
+          )}
 
           {/* Info */}
           <div className="space-y-6">

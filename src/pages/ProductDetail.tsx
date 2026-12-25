@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useSEO } from '@/hooks/useSEO';
 import { getProductBySlug, getRelatedProducts, getCategoryById } from '@/data/products';
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft, Mail, Send } from 'lucide-react';
 import { quoteEmailUrl } from '@/data/company';
 
 const ProductDetail = () => {
@@ -115,19 +115,20 @@ const ProductDetail = () => {
               )}
 
               <div className="flex flex-wrap gap-3">
-                <a
-                  href={quoteEmailUrl(product.title)}
+                <Link
+                  to={`/contact?product=${product.slug}`}
                   className="font-display font-semibold text-sm flex items-center gap-2 px-6 py-3 rounded bg-secondary text-secondary-foreground hover:brightness-110 transition-all"
                 >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  Email for a quote
-                </a>
-                <Link
-                  to="/contact"
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  Get a quote
+                </Link>
+                <a
+                  href={quoteEmailUrl(product.title)}
                   className="font-display font-semibold text-sm flex items-center gap-2 px-6 py-3 rounded border border-border text-foreground hover:border-primary/40 transition-colors"
                 >
-                  Contact Us
-                </Link>
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  Email sales@mechtec.in
+                </a>
               </div>
             </div>
           </div>

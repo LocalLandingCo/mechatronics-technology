@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { finderGroups, finderProducts, type FinderGroup } from '@/data/specFinder';
-import { quoteEmailUrl } from '@/data/company';
 
 type Filter = FinderGroup | 'All';
 
@@ -90,15 +89,15 @@ const SpecFinder = ({ limit }: { limit?: number }) => {
                 </p>
               </div>
 
-              <a
-                href={quoteEmailUrl(product.title)}
-                aria-label={`Email for a quote on ${product.title}`}
+              <Link
+                to={`/contact?product=${product.slug}`}
+                aria-label={`Get a quote for ${product.title}`}
                 className="relative z-10 h-14 md:h-11 flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded bg-secondary text-secondary-foreground font-display font-semibold text-xs md:text-sm hover:brightness-110 transition-all"
               >
-                <Mail className="w-4 h-4" aria-hidden="true" />
+                <Send className="w-4 h-4" aria-hidden="true" />
                 <span className="md:hidden">Quote</span>
                 <span className="hidden md:inline">Get a quote</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
