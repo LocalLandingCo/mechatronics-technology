@@ -41,20 +41,19 @@ a top-of-funnel instrument, not a storefront:
   JSON-LD `Offer` nodes for search engines (`index.html`).
 - No backend, no database, no auth. Product data is a hand-maintained TypeScript constant
   (`catalogue` in `src/components/Products.tsx`).
-- Every conversion path terminates in a human conversation: WhatsApp deep link, `tel:`,
-  `mailto:`, or a Web3Forms email submission.
+- Every conversion path terminates in an email: a `mailto:` link or a Web3Forms
+  submission. The site publishes no phone number and no WhatsApp link (removed 2026-12-25).
 
 ## 4. Primary objective and conversion funnel
 
 Goal: turn an industrial buyer or engineer searching for a sensor spec into a **quote
-enquiry**. Four parallel paths exist in the code:
+enquiry**. Three parallel paths exist in the code:
 
 | Path | Mechanism | Location |
 | --- | --- | --- |
-| WhatsApp — floating | `wa.me/918237813940` with prefilled "Hello, I would like to know more about your products." | `src/components/WhatsAppButton.tsx` |
-| WhatsApp — per product | `wa.me` with prefilled `Hi, I'm interested in *<product>*. Please share pricing and availability details.` | `requestQuote()` in `src/components/Products.tsx` |
+| Email — per product | `mailto:sales@mechtec.in` with subject `Quote request: <product>` and a prefilled body | `quoteEmailUrl()` in `src/data/company.ts`, used by `SpecFinder.tsx` and `ProductDetail.tsx` |
 | Contact form | `POST https://api.web3forms.com/submit` → email | `src/components/Contact.tsx` |
-| Direct dial / email | `tel:+918237813940`, `info@mechtec.in` | `Contact.tsx`, `Footer.tsx`, `Careers.tsx` |
+| Direct email | `sales@mechtec.in` (sales), `info@mechtec.in` (general) | `Hero.tsx`, `Contact.tsx`, `Footer.tsx`, `Careers.tsx` |
 
 The secondary objective is **recruitment**: `/careers` is a single "Join Our Team" panel
 that routes applicants to `info@mechtec.in` — no job listings, no application form.

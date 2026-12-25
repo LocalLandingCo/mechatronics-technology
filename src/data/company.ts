@@ -5,11 +5,11 @@ export const INDIAMART_REVIEWS_URL = 'https://www.indiamart.com/mechatronics-tec
 
 export const GST_NUMBER = '27DKOPK1004F1ZF';
 
-const WHATSAPP_NUMBER = '918237813940';
+export const SALES_EMAIL = 'sales@mechtec.in';
 
-export const whatsappQuoteUrl = (productTitle: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi, I'm interested in *${productTitle}*. Please share pricing and availability details.`,
+export const quoteEmailUrl = (productTitle: string) =>
+  `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`Quote request: ${productTitle}`)}&body=${encodeURIComponent(
+    `Hi, I'm interested in ${productTitle}. Please share pricing and availability details.`,
   )}`;
 
 export const companyFacts = [

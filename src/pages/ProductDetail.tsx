@@ -4,10 +4,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useSEO } from '@/hooks/useSEO';
 import { getProductBySlug, getRelatedProducts, getCategoryById } from '@/data/products';
-import { ArrowLeft } from 'lucide-react';
-import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
-
-const WHATSAPP_NUMBER = '918237813940';
+import { ArrowLeft, Mail } from 'lucide-react';
+import { quoteEmailUrl } from '@/data/company';
 
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -52,11 +50,6 @@ const ProductDetail = () => {
 
   const category = getCategoryById(product.categoryId);
   const related = getRelatedProducts(product);
-
-  const requestQuote = () => {
-    const msg = `Hi, I'm interested in *${product.title}*. Please share pricing and availability details.`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -122,13 +115,13 @@ const ProductDetail = () => {
               )}
 
               <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={requestQuote}
+                <a
+                  href={quoteEmailUrl(product.title)}
                   className="font-display font-semibold text-sm flex items-center gap-2 px-6 py-3 rounded bg-secondary text-secondary-foreground hover:brightness-110 transition-all"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  Get a quote on WhatsApp
-                </button>
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  Email for a quote
+                </a>
                 <Link
                   to="/contact"
                   className="font-display font-semibold text-sm flex items-center gap-2 px-6 py-3 rounded border border-border text-foreground hover:border-primary/40 transition-colors"

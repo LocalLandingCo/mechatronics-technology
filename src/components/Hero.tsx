@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { Calendar, Phone, Star, BadgeCheck } from 'lucide-react';
+import { Calendar, Mail, Star, BadgeCheck } from 'lucide-react';
 import HeroCarousel from '@/components/HeroCarousel';
 import { buyerRating, INDIAMART_REVIEWS_URL } from '@/data/company';
 import { scrollToSection } from '@/lib/smoothScroll';
@@ -87,15 +87,15 @@ const Hero = () => {
             </div>
           </a>
           <a
-            href="tel:+918237813940"
+            href="mailto:sales@mechtec.in"
             className="glow-card bg-card border border-border rounded-lg p-5 flex items-center gap-4 hover:border-primary/40 transition-colors"
           >
             <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
-              <Phone className="w-5 h-5 text-primary" />
+              <Mail className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <div className="font-display font-bold text-lg leading-tight text-foreground">+91 82378 13940</div>
-              <div className="font-barlow text-xs text-muted-foreground mt-0.5">Call for pricing and availability</div>
+              <div className="font-display font-bold text-lg leading-tight text-foreground">sales@mechtec.in</div>
+              <div className="font-barlow text-xs text-muted-foreground mt-0.5">Email for pricing and availability</div>
             </div>
           </a>
         </div>

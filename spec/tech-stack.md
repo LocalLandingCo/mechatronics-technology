@@ -160,7 +160,7 @@ src/
   index.css                Design tokens (both themes) + custom animations/textures
   App.css                  42 lines, never imported (dead)
   vite-env.d.ts
-  components/              9 feature components + NavLink.tsx (unused)
+  components/              9 feature components (NavLink.tsx deleted 2026-12-25)
     ui/                    49 vendored shadcn primitives (6 used)
   pages/                   Index.tsx, Careers.tsx, NotFound.tsx
   hooks/                   useScrollReveal.ts, use-toast.ts, use-mobile.tsx

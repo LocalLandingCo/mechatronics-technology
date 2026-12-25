@@ -8,7 +8,7 @@ const ProductsPage = () => {
   useSEO({
     title: 'Industrial Sensors & Protective Packaging Catalogue | Mechatronics Technology',
     description:
-      'Browse torque sensors, load cells, inclinometers, and protective packaging labels distributed by Mechatronics Technology across India. Request a quote on WhatsApp or email.',
+      'Browse torque sensors, load cells, inclinometers, and protective packaging labels distributed by Mechatronics Technology across India. Request a quote by email.',
     path: '/products',
   });
 
